@@ -1,0 +1,68 @@
+[build-system]
+requires = [
+    "setuptools>=61,<76",
+    "wheel"
+]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "telometer"
+version = "2.5"
+description = "Quantitative digital telomere measurement from nanopore long reads"
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.8"
+license = { file = "LICENSE.txt" }
+
+authors = [
+    { name = "Santiago E. Sanchez", email = "santy.esanchez@gmail.com" }
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics"
+]
+
+dependencies = [
+    "numpy",
+    "pandas",
+    "pysam",
+    "regex",
+    "scipy"
+]
+
+[project.optional-dependencies]
+# TRviz is used only by benchmark/, as a second unit segmenter to compare the built-in one against.
+# Telometer itself never imports it. TRviz needs Python 3.10 or later.
+benchmark = [
+    "trviz; python_version >= '3.10'"
+]
+# edlib aligns read fragments to reference chromosome ends (--end_reference, in telometer measure and telometer build).
+# It is imported only when a reference is given; an end catalogue (-c) alone does not need it.
+end_aware = [
+    "edlib"
+]
+
+
+[project.scripts]
+telometer = "telometer.telometer:run_telometer"
+
+
+[tool.setuptools]
+include-package-data = true
+
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["telometer", "telometer.*"]
+exclude = ["build", "build.*", "dist", "dist.*"]
